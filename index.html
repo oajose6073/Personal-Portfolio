@@ -39,6 +39,7 @@
       <a href="#work">Work</a>
       <a href="#academic">Academic</a>
       <a href="#data">Data</a>
+      <a href="#devops">DevOps</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
       <!-- Save your resume as assets/resume.pdf -->
@@ -161,7 +162,7 @@
         <h3>Back End</h3>
         <ul class="tags">
           <li>Node.js</li><li>Express</li><li>REST APIs</li>
-          <li>Prisma</li><li>Zod</li>
+          <li>Prisma</li><li>Zod</li><li>Flask</li>
         </ul>
       </div>
 
@@ -173,6 +174,7 @@
           <li>Postgres</li><li>Supabase</li><li>Row-Level Security</li>
           <li>Neon</li><li>Clerk</li>
           <li>EC2</li><li>VPC</li><li>EFS</li><li>IAM</li><li>CloudWatch</li><li>SNS</li>
+          <li>MongoDB</li>
         </ul>
       </div>
 
@@ -192,6 +194,8 @@
           <li>Vite</li><li>GitHub Pages</li><li>Postman</li><li>VS Code</li>
           <li>Swagger / OpenAPI</li><li>Agile</li>
           <li>Docker</li><li>Monorepo</li><li>Bash</li>
+          <li>Kubernetes</li><li>Argo CD</li><li>GitOps</li><li>Docker Compose</li>
+          <li>GitHub Container Registry</li><li>NGINX</li>
         </ul>
       </div>
 
@@ -205,6 +209,8 @@
           <li>Email infrastructure (DKIM/SPF/DMARC)</li>
           <li>Data leakage prevention</li><li>Time-based validation</li>
           <li>Least-privilege access</li><li>Disaster recovery</li>
+          <li>Infrastructure as code</li><li>Zero-downtime deployment</li>
+          <li>Horizontal autoscaling</li>
         </ul>
       </div>
 
@@ -469,50 +475,6 @@
         </div>
       </article>
 
-      <!-- ── Private Cloud File Sharing on AWS ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Private Cloud File Sharing on AWS</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Group Project · Cloud Infrastructure</p>
-        <p class="card__desc">
-          A self-hosted Nextcloud deployment on AWS for a course scenario — Yarrow-Mullein
-          Bank, a fictional wealth management firm that needs to share sensitive documents
-          with clients and between branches while keeping the data under its own control.
-        </p>
-        <ul class="card__role">
-          <li><strong>Network:</strong> A custom VPC (10.0.0.0/16) with public subnets
-              across two Availability Zones, an internet gateway and an S3 gateway
-              endpoint, leaving out the NAT gateway to hold costs down. Least-privilege
-              security groups reference each other, so only the Nextcloud server can mount
-              the EFS file system over NFS</li>
-          <li><strong>Storage:</strong> Every Docker volume bound to EFS so configuration
-              and data survive losing the server, alongside an S3 bucket with versioning,
-              Block Public Access, an IAM bucket policy and an Intelligent-Tiering
-              lifecycle rule for low-cost file storage</li>
-          <li><strong>Operations:</strong> An Elastic IP with a DuckDNS domain and automatic
-              HTTPS through Let's Encrypt, two-factor authentication enforced, and a
-              CloudWatch alarm that emails administrators through SNS when the server
-              becomes unavailable</li>
-          <li><strong>Result:</strong> An A on the official Nextcloud security scan with
-              every admin-panel warning cleared, and a disaster recovery test that was real
-              rather than theoretical — rebuilt the EC2 instance from scratch and restored
-              the service with its configuration intact from EFS and the Elastic IP.
-              Co-wrote the deployment manual covering setup, security, backup and recovery,
-              client apps and troubleshooting</li>
-          <li><strong>Debugged:</strong> AWS's default Ubuntu AMI had moved to 26.04, which
-              broke the EFS mount and left Docker unable to stop containers — found the
-              official Canonical 22.04 image through the AWS CLI when the console wouldn't
-              offer it. Resized a full 8 GB EBS volume live with growpart and resize2fs,
-              and traced a TLS certificate failure to HSTS and Let's Encrypt rate limits</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>AWS</li><li>EC2</li><li>VPC</li><li>EFS</li><li>S3</li>
-          <li>IAM</li><li>CloudWatch</li><li>Docker</li><li>PostgreSQL</li><li>Bash</li>
-        </ul>
-      </article>
-
       <!-- ── Traffic Offence API ── -->
       <article class="card reveal">
         <div class="card__head">
@@ -742,10 +704,117 @@
   </div>
 </section>
 
-<!-- ══════════════════ EXPERIENCE ══════════════════ -->
-<section class="section section--alt" id="experience">
+<!-- ══════════════════ INFRASTRUCTURE & DEVOPS ══════════════════ -->
+<section class="section section--alt" id="devops">
   <div class="container">
     <p class="section__num">06</p>
+    <h2 class="section__title reveal">Infrastructure &amp; DevOps</h2>
+    <p class="section__lead reveal">
+      Cloud infrastructure and delivery pipelines built for course scenarios at RRC
+      Polytech.
+    </p>
+
+    <div class="projects">
+
+      <!-- ── DevOps Pipeline & Kubernetes Platform ── -->
+      <article class="card reveal">
+        <div class="card__head">
+          <h3 class="card__title">DevOps Pipeline &amp; Kubernetes Platform</h3>
+          <span class="card__year">Fall 2026</span>
+        </div>
+        <p class="card__badge">Course Project · DevOps</p>
+        <p class="card__desc">
+          A microservice banking application taken from containers on a single machine to a
+          full GitOps pipeline on Kubernetes, built on a case study of Yarrow-Mullein Bank, a
+          fictional Canadian bank formed through a merger. A push to GitHub is built, tested,
+          published and deployed to the cluster without further intervention.
+        </p>
+        <ul class="card__role">
+          <li><strong>Containers:</strong> A Flask banking API, an Express transactions API
+              and a static front end running together under Docker Compose behind a single
+              NGINX reverse proxy, with a GitHub Actions CI workflow and an idempotent Bash
+              deployment script that clones the repo, checks its dependencies and deploys
+              the stack — safe to re-run without breaking anything</li>
+          <li><strong>Kubernetes:</strong> Fourteen hand-written manifests covering
+              Deployments, StatefulSets with persistent storage for MongoDB, Services,
+              Secrets, a ConfigMap for the NGINX gateway, Horizontal Pod Autoscalers, and
+              readiness and liveness probes</li>
+          <li><strong>GitOps:</strong> A GitHub Actions matrix job builds four images in
+              parallel, pushes them to GHCR tagged by commit SHA, and updates a separate
+              GitOps repository. Argo CD watches that repo and syncs the cluster, with prune
+              and self-heal enabled</li>
+          <li><strong>Result:</strong> Twelve pods across six services with zero-downtime
+              rolling updates. Self-healing proven by deleting a running pod and watching
+              Kubernetes replace it, autoscaling from three to ten backend replicas through
+              metrics-server, and one-click rollback through Argo CD's revision history</li>
+          <li><strong>Also:</strong> A thirteen-page onboarding document covering
+              architecture, API endpoints, database schemas, local setup and the CI/CD flow,
+              plus a client-facing architecture diagram and a DevOps adoption strategy for
+              the case study — current state, practices to adopt, Agile versus Waterfall fit
+              and adoption risks, scored 96%</li>
+        </ul>
+        <ul class="tags tags--sm">
+          <li>Kubernetes</li><li>Argo CD</li><li>Docker</li><li>Docker Compose</li>
+          <li>GitHub Actions</li><li>GHCR</li><li>NGINX</li><li>MongoDB</li>
+          <li>Flask</li><li>Bash</li>
+        </ul>
+        <div class="card__links">
+          <a href="https://github.com/oajose6073/module_6_part3gitops" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <!-- ── Private Cloud File Sharing on AWS ── -->
+      <article class="card reveal">
+        <div class="card__head">
+          <h3 class="card__title">Private Cloud File Sharing on AWS</h3>
+          <span class="card__year">Fall 2026</span>
+        </div>
+        <p class="card__badge">Group Project · Cloud Infrastructure</p>
+        <p class="card__desc">
+          A self-hosted Nextcloud deployment on AWS for a course scenario — Yarrow-Mullein
+          Bank, a fictional wealth management firm that needs to share sensitive documents
+          with clients and between branches while keeping the data under its own control.
+        </p>
+        <ul class="card__role">
+          <li><strong>Network:</strong> A custom VPC (10.0.0.0/16) with public subnets
+              across two Availability Zones, an internet gateway and an S3 gateway
+              endpoint, leaving out the NAT gateway to hold costs down. Least-privilege
+              security groups reference each other, so only the Nextcloud server can mount
+              the EFS file system over NFS</li>
+          <li><strong>Storage:</strong> Every Docker volume bound to EFS so configuration
+              and data survive losing the server, alongside an S3 bucket with versioning,
+              Block Public Access, an IAM bucket policy and an Intelligent-Tiering
+              lifecycle rule for low-cost file storage</li>
+          <li><strong>Operations:</strong> An Elastic IP with a DuckDNS domain and automatic
+              HTTPS through Let's Encrypt, two-factor authentication enforced, and a
+              CloudWatch alarm that emails administrators through SNS when the server
+              becomes unavailable</li>
+          <li><strong>Result:</strong> An A on the official Nextcloud security scan with
+              every admin-panel warning cleared, and a disaster recovery test that was real
+              rather than theoretical — rebuilt the EC2 instance from scratch and restored
+              the service with its configuration intact from EFS and the Elastic IP.
+              Co-wrote the deployment manual covering setup, security, backup and recovery,
+              client apps and troubleshooting</li>
+          <li><strong>Debugged:</strong> AWS's default Ubuntu AMI had moved to 26.04, which
+              broke the EFS mount and left Docker unable to stop containers — found the
+              official Canonical 22.04 image through the AWS CLI when the console wouldn't
+              offer it. Resized a full 8 GB EBS volume live with growpart and resize2fs,
+              and traced a TLS certificate failure to HSTS and Let's Encrypt rate limits</li>
+        </ul>
+        <ul class="tags tags--sm">
+          <li>AWS</li><li>EC2</li><li>VPC</li><li>EFS</li><li>S3</li>
+          <li>IAM</li><li>CloudWatch</li><li>Docker</li><li>PostgreSQL</li><li>Bash</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ EXPERIENCE ══════════════════ -->
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section__num">07</p>
     <h2 class="section__title reveal">Experience</h2>
 
     <ol class="timeline">
@@ -820,9 +889,9 @@
 </section>
 
 <!-- ══════════════════ CONTACT ══════════════════ -->
-<section class="section contact" id="contact">
+<section class="section section--alt contact" id="contact">
   <div class="container container--narrow">
-    <p class="section__num">07</p>
+    <p class="section__num">08</p>
     <h2 class="section__title reveal">Let's talk</h2>
     <p class="contact__text reveal">
       I'm open to developer roles / co-op placements in Winnipeg or remote. If you
