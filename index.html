@@ -38,6 +38,7 @@
       <a href="#skills">Skills</a>
       <a href="#work">Work</a>
       <a href="#academic">Academic</a>
+      <a href="#data">Data</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
       <!-- Save your resume as assets/resume.pdf -->
@@ -175,6 +176,15 @@
       </div>
 
       <div class="skills__group reveal">
+        <h3>Data &amp; ML</h3>
+        <ul class="tags">
+          <li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li>
+          <li>Jupyter</li><li>Feature engineering</li><li>Model evaluation</li>
+          <li>GridSearchCV</li>
+        </ul>
+      </div>
+
+      <div class="skills__group reveal">
         <h3>Tools &amp; Practices</h3>
         <ul class="tags">
           <li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>CI/CD</li>
@@ -192,6 +202,7 @@
           <li>Schema validation</li><li>Third-party API integration</li>
           <li>OAuth</li><li>Audio processing</li>
           <li>Email infrastructure (DKIM/SPF/DMARC)</li>
+          <li>Data leakage prevention</li><li>Time-based validation</li>
         </ul>
       </div>
 
@@ -573,10 +584,122 @@
   </div>
 </section>
 
-<!-- ══════════════════ EXPERIENCE ══════════════════ -->
-<section class="section" id="experience">
+<!-- ══════════════════ DATA & MACHINE LEARNING ══════════════════ -->
+<section class="section" id="data">
   <div class="container">
     <p class="section__num">05</p>
+    <h2 class="section__title reveal">Data &amp; Machine Learning</h2>
+    <p class="section__lead reveal">
+      Coursework in data analysis and machine learning from the Application Development
+      and Delivery program at RRC Polytech.
+    </p>
+
+    <div class="projects">
+
+      <!-- ── Fantasy Premier League ── -->
+      <article class="card reveal">
+        <div class="card__head">
+          <h3 class="card__title">Predicting Fantasy Premier League Points</h3>
+          <span class="card__year">Fall 2026</span>
+        </div>
+        <p class="card__badge">Capstone Project · Data Analysis</p>
+        <p class="card__desc">
+          Can a model predict how many points a Fantasy Premier League player will score in
+          a season, using only information available before the season starts? Built on ten
+          seasons of official FPL data — roughly 7,300 player-seasons from 2016-17 to
+          2025-26 — with each player linked to his previous season by permanent player ID.
+        </p>
+        <ul class="card__role">
+          <li><strong>Data:</strong> Caught a leakage problem in the source data, which
+              stores each player's end-of-season price — a figure that already encodes how
+              he performed. Recalculated each player's starting price instead and verified
+              it against known real prices</li>
+          <li><strong>Built:</strong> Explored the data with visualizations and correlation
+              analysis to find the strongest predictors (last season's points, starting
+              price, ICT index), then trained and compared Linear Regression, KNN, Decision
+              Tree and Random Forest on a season-based train/test split that mimics a real
+              forecast, tuning KNN and Random Forest with GridSearchCV</li>
+          <li><strong>Result:</strong> Linear Regression won — R² 0.32, average error about
+              30 points per player, beating a "same as last season" baseline. Tuning made
+              the flexible models simpler without overtaking it, which is what noisy data
+              tends to reward</li>
+          <li><strong>Limits:</strong> Tested on 2025-26, the season FPL introduced a new
+              scoring rule, the model underpredicted defenders by 14 points on average — a
+              model only knows the rules it was trained on</li>
+        </ul>
+        <ul class="tags tags--sm">
+          <li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li>
+          <li>Matplotlib</li><li>Jupyter</li>
+        </ul>
+      </article>
+
+      <!-- ── House Price Prediction ── -->
+      <article class="card reveal">
+        <div class="card__head">
+          <h3 class="card__title">House Price Prediction</h3>
+          <span class="card__year">Fall 2026</span>
+        </div>
+        <p class="card__badge">Kaggle Competition · Data Analysis</p>
+        <p class="card__desc">
+          Predicting sale prices for homes in Ames, Iowa from 79 features describing size,
+          quality, age and location.
+        </p>
+        <ul class="card__role">
+          <li><strong>Built:</strong> Cleaned the data against the dataset's own
+              documentation, treating blanks as "no garage" or "no basement" where that is
+              what they meant rather than as missing values. Encoded the categorical
+              features into 300 model-ready columns and scaled numeric features for the
+              distance-based models</li>
+          <li><strong>Debugged:</strong> Rare categories pushed Linear Regression into
+              predicting one house at negative $933,000; removing near-empty columns
+              fixed it</li>
+          <li><strong>Result:</strong> A tuned Random Forest scored 0.14429 on the Kaggle
+              public leaderboard, about $16,800 average error on validation. The
+              leaderboard score tracked the validation score closely, confirming the model
+              generalized to unseen houses</li>
+        </ul>
+        <ul class="tags tags--sm">
+          <li>Python</li><li>pandas</li><li>scikit-learn</li>
+          <li>Matplotlib</li><li>Kaggle</li>
+        </ul>
+      </article>
+
+      <!-- ── NHL Goals per Game ── -->
+      <article class="card reveal">
+        <div class="card__head">
+          <h3 class="card__title">Predicting NHL Goals per Game</h3>
+          <span class="card__year">Fall 2026</span>
+        </div>
+        <p class="card__badge">Group Project · Data Analysis</p>
+        <p class="card__desc">
+          Can a player's stats from one season predict his goals per game the next?
+        </p>
+        <ul class="card__role">
+          <li><strong>Built:</strong> Filtered and reshaped over 45,000 rows of NHL player
+              data from 2015 to 2024, removing duplicate game situations and season gaps,
+              then engineered per-game features — shots, expected goals, ice time —
+              alongside previous-season features, avoiding leakage</li>
+          <li><strong>Result:</strong> R² of 0.716 with an average error of 0.052 goals per
+              game, against a "same as last season" baseline at 0.631. Analysed residuals,
+              feature importance and the largest misses</li>
+          <li><strong>Also:</strong> A companion exploratory analysis comparing defencemen
+              Cale Makar and Quinn Hughes across seasons using line charts, grouped bar
+              charts, box plots and an expected-goals comparison of finishing quality,
+              ending in a data-backed recommendation</li>
+        </ul>
+        <ul class="tags tags--sm">
+          <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Matplotlib</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ EXPERIENCE ══════════════════ -->
+<section class="section section--alt" id="experience">
+  <div class="container">
+    <p class="section__num">06</p>
     <h2 class="section__title reveal">Experience</h2>
 
     <ol class="timeline">
@@ -651,9 +774,9 @@
 </section>
 
 <!-- ══════════════════ CONTACT ══════════════════ -->
-<section class="section section--alt contact" id="contact">
+<section class="section contact" id="contact">
   <div class="container container--narrow">
-    <p class="section__num">06</p>
+    <p class="section__num">07</p>
     <h2 class="section__title reveal">Let's talk</h2>
     <p class="contact__text reveal">
       I'm open to developer roles / co-op placements in Winnipeg or remote. If you
