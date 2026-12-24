@@ -37,9 +37,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#work">Work</a>
-      <a href="#academic">Full-Stack</a>
-      <a href="#data">Data</a>
-      <a href="#devops">DevOps</a>
+      <a href="#academic">Academic</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
       <!-- Save your resume as assets/resume.pdf -->
@@ -385,428 +383,413 @@
 <section class="section section--alt" id="academic">
   <div class="container">
     <p class="section__num">04</p>
-    <h2 class="section__title reveal">Full-Stack &amp; APIs</h2>
+    <h2 class="section__title reveal">Academic Projects</h2>
     <p class="section__lead reveal">
-      Application and API coursework from the Application Development and Delivery
-      program at RRC Polytech.
+      Coursework from the Application Development and Delivery program at RRC Polytech.
     </p>
 
-    <div class="projects">
+    <div>
+      <h2 class="section__title section__title--sub reveal">Full-Stack &amp; APIs</h2>
+      <div class="projects">
 
-      <!-- ── GameSlop ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">GameSlop</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Team Project · Full-Stack Development</p>
-        <p class="card__desc">
-          A full-stack video game review platform where players browse games, save
-          favourites and post reviews. Built by a team of three across five sprints — it
-          began as a React front end on local data and became a monorepo with an Express
-          API, a PostgreSQL database and Clerk authentication.
-        </p>
-        <ul class="card__role">
-          <li><strong>Role:</strong> Team of three. I owned the Games feature from the React
-              UI down to the database, and set up the shared database the team built on</li>
-          <li><strong>Database:</strong> Wrote the Docker Compose config, a Prisma schema of
-              13 tables normalized to 3NF, the first migration, and a seed split one file per
-              teammate to avoid merge conflicts. Revised the team's original ERD where it
-              broke normalization — array columns became lookup tables with junction tables,
-              and stored like counts were replaced by counts read from the likes tables</li>
-          <li><strong>Games API:</strong> Routes, controllers, services and repositories, with
-              Zod validation on request bodies and URL params. The service rejects duplicate
-              titles case-insensitively and checks platforms and genres against the database;
-              many-to-many relations go through Prisma junction tables</li>
-          <li><strong>Access:</strong> Favourites link to the signed-in user by reading the
-              username from Clerk's session token, which removed extra Clerk calls for
-              existing users. Browsing is open, signed-in users can favourite and add games,
-              and only admins can edit or delete. Enforced in server middleware, with the UI
-              showing each user only the actions they hold</li>
-          <li><strong>Front end:</strong> Genre-filtered game library, details page, add-game
-              form with matching client and server validation, and the light/dark theme
-              setting. Data loading moved to TanStack Query, with favourites cached per user</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>React</li><li>TypeScript</li><li>Express</li><li>Prisma</li>
-          <li>PostgreSQL</li><li>Clerk</li><li>Zod</li><li>TanStack Query</li>
-          <li>Docker</li><li>Vercel</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/allnats/comp-4002-project" target="_blank" rel="noopener">Code →</a>
-          <a href="https://comp-4002-project-lyart.vercel.app" target="_blank" rel="noopener">Live site →</a>
-        </div>
-      </article>
+        <!-- ── GameSlop ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">GameSlop</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Team Project · Full-Stack Development</p>
+          <p class="card__desc">
+            A full-stack video game review platform where players browse games, save
+            favourites and post reviews. Built by a team of three across five sprints — it
+            began as a React front end on local data and became a monorepo with an Express
+            API, a PostgreSQL database and Clerk authentication.
+          </p>
+          <ul class="card__role">
+            <li><strong>Role:</strong> Team of three. I owned the Games feature from the React
+                UI down to the database, and set up the shared database the team built on</li>
+            <li><strong>Database:</strong> Wrote the Docker Compose config, a Prisma schema of
+                13 tables normalized to 3NF, the first migration, and a seed split one file per
+                teammate to avoid merge conflicts. Revised the team's original ERD where it
+                broke normalization — array columns became lookup tables with junction tables,
+                and stored like counts were replaced by counts read from the likes tables</li>
+            <li><strong>Games API:</strong> Routes, controllers, services and repositories, with
+                Zod validation on request bodies and URL params. The service rejects duplicate
+                titles case-insensitively and checks platforms and genres against the database;
+                many-to-many relations go through Prisma junction tables</li>
+            <li><strong>Access:</strong> Favourites link to the signed-in user by reading the
+                username from Clerk's session token, which removed extra Clerk calls for
+                existing users. Browsing is open, signed-in users can favourite and add games,
+                and only admins can edit or delete. Enforced in server middleware, with the UI
+                showing each user only the actions they hold</li>
+            <li><strong>Front end:</strong> Genre-filtered game library, details page, add-game
+                form with matching client and server validation, and the light/dark theme
+                setting. Data loading moved to TanStack Query, with favourites cached per user</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>React</li><li>TypeScript</li><li>Express</li><li>Prisma</li>
+            <li>PostgreSQL</li><li>Clerk</li><li>Zod</li><li>TanStack Query</li>
+            <li>Docker</li><li>Vercel</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/allnats/comp-4002-project" target="_blank" rel="noopener">Code →</a>
+            <a href="https://comp-4002-project-lyart.vercel.app" target="_blank" rel="noopener">Live site →</a>
+          </div>
+        </article>
 
-      <!-- ── PiXELL-River Employee Directory ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">PiXELL-River Employee Directory</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Individual Labs · Full-Stack Development</p>
-        <p class="card__desc">
-          An employee and organization directory for a fictional financial company, built up
-          across the course from a static HTML page to an authenticated full-stack app.
-        </p>
-        <ul class="card__role">
-          <li><strong>Built:</strong> Split the front end into hooks, services and
-              repositories, so moving from local data to a live API later meant changing
-              only the repository layer</li>
-          <li><strong>Monorepo:</strong> Separate front-end and back-end workspaces with an
-              Express API, CORS limited to the front end, and a consistent response shape
-              across every endpoint</li>
-          <li><strong>Database:</strong> Prisma schema in 3NF with foreign keys and unique
-              constraints, plus migrations and a seed — Docker locally, Neon in production</li>
-          <li><strong>Access:</strong> Clerk sign-in with an admin role carried in the
-              session token. A protected delete route returns 401 for guests and 403 for
-              non-admins, verified in Postman, and forms swap for a login prompt when
-              signed out</li>
-          <li><strong>Also:</strong> Replaced a hand-rolled fetching hook with TanStack
-              Query, using cache invalidation so lists refresh themselves after a change</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>React</li><li>TypeScript</li><li>Express</li><li>Prisma</li>
-          <li>PostgreSQL</li><li>Clerk</li><li>Zod</li><li>TanStack Query</li>
-          <li>Neon</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/oajose6073/full-stack-labs" target="_blank" rel="noopener">Code →</a>
-          <a href="https://full-stack-labs-drab.vercel.app" target="_blank" rel="noopener">Live site →</a>
-        </div>
-      </article>
+        <!-- ── PiXELL-River Employee Directory ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">PiXELL-River Employee Directory</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Individual Labs · Full-Stack Development</p>
+          <p class="card__desc">
+            An employee and organization directory for a fictional financial company, built up
+            across the course from a static HTML page to an authenticated full-stack app.
+          </p>
+          <ul class="card__role">
+            <li><strong>Built:</strong> Split the front end into hooks, services and
+                repositories, so moving from local data to a live API later meant changing
+                only the repository layer</li>
+            <li><strong>Monorepo:</strong> Separate front-end and back-end workspaces with an
+                Express API, CORS limited to the front end, and a consistent response shape
+                across every endpoint</li>
+            <li><strong>Database:</strong> Prisma schema in 3NF with foreign keys and unique
+                constraints, plus migrations and a seed — Docker locally, Neon in production</li>
+            <li><strong>Access:</strong> Clerk sign-in with an admin role carried in the
+                session token. A protected delete route returns 401 for guests and 403 for
+                non-admins, verified in Postman, and forms swap for a login prompt when
+                signed out</li>
+            <li><strong>Also:</strong> Replaced a hand-rolled fetching hook with TanStack
+                Query, using cache invalidation so lists refresh themselves after a change</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>React</li><li>TypeScript</li><li>Express</li><li>Prisma</li>
+            <li>PostgreSQL</li><li>Clerk</li><li>Zod</li><li>TanStack Query</li>
+            <li>Neon</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/oajose6073/full-stack-labs" target="_blank" rel="noopener">Code →</a>
+            <a href="https://full-stack-labs-drab.vercel.app" target="_blank" rel="noopener">Live site →</a>
+          </div>
+        </article>
 
-      <!-- ── Traffic Offence API ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Traffic Offence API</h3>
-          <span class="card__year">Apr 2026</span>
-        </div>
-        <p class="card__badge">Team Project · Back-End Development</p>
-        <p class="card__desc">
-          A team-built RESTful API for managing traffic tickets, payments and appeals,
-          with consistent validation and response handling across every endpoint. Built
-          with Node.js, Express and TypeScript on Firebase Firestore.
-        </p>
-        <ul class="card__role">
-          <li><strong>Role:</strong> Team project. I owned the payments module end to end</li>
-          <li><strong>Built:</strong> Full CRUD routes (GET, POST, PUT, DELETE), Joi schema
-              validation, JWT authentication middleware and role-based access control</li>
-          <li><strong>Also:</strong> Documented every payment endpoint with OpenAPI and
-              Swagger annotations for auto-generated interactive API docs</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>Node.js</li><li>Express</li><li>TypeScript</li>
-          <li>Firestore</li><li>JWT</li><li>Joi</li><li>Swagger</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/P1ARB33/COMP-3018-Capstone-Traffic-Offenses-API" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
+        <!-- ── Traffic Offence API ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">Traffic Offence API</h3>
+            <span class="card__year">Apr 2026</span>
+          </div>
+          <p class="card__badge">Team Project · Back-End Development</p>
+          <p class="card__desc">
+            A team-built RESTful API for managing traffic tickets, payments and appeals,
+            with consistent validation and response handling across every endpoint. Built
+            with Node.js, Express and TypeScript on Firebase Firestore.
+          </p>
+          <ul class="card__role">
+            <li><strong>Role:</strong> Team project. I owned the payments module end to end</li>
+            <li><strong>Built:</strong> Full CRUD routes (GET, POST, PUT, DELETE), Joi schema
+                validation, JWT authentication middleware and role-based access control</li>
+            <li><strong>Also:</strong> Documented every payment endpoint with OpenAPI and
+                Swagger annotations for auto-generated interactive API docs</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>Node.js</li><li>Express</li><li>TypeScript</li>
+            <li>Firestore</li><li>JWT</li><li>Joi</li><li>Swagger</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/P1ARB33/COMP-3018-Capstone-Traffic-Offenses-API" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
 
-      <!-- ── Inventory App ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Serverless Inventory App</h3>
-          <span class="card__year">Apr 2026</span>
-        </div>
-        <p class="card__badge">Cloud Infrastructure &amp; Development</p>
-        <p class="card__desc">
-          A serverless inventory system on AWS supporting full CRUD operations across
-          multiple locations, wired together from Lambda, DynamoDB, API Gateway and S3.
-        </p>
-        <ul class="card__role">
-          <li><strong>Built:</strong> DynamoDB schema with a composite key and a global
-              secondary index for efficient queries</li>
-          <li><strong>Also:</strong> Configured GitHub Actions CI/CD for automated
-              deployment and linting</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>AWS Lambda</li><li>DynamoDB</li><li>API Gateway</li>
-          <li>S3</li><li>GitHub Actions</li><li>CI/CD</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/oajose6073/InventoryApp/tree/dev" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
+        <!-- ── Inventory App ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">Serverless Inventory App</h3>
+            <span class="card__year">Apr 2026</span>
+          </div>
+          <p class="card__badge">Cloud Infrastructure &amp; Development</p>
+          <p class="card__desc">
+            A serverless inventory system on AWS supporting full CRUD operations across
+            multiple locations, wired together from Lambda, DynamoDB, API Gateway and S3.
+          </p>
+          <ul class="card__role">
+            <li><strong>Built:</strong> DynamoDB schema with a composite key and a global
+                secondary index for efficient queries</li>
+            <li><strong>Also:</strong> Configured GitHub Actions CI/CD for automated
+                deployment and linting</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>AWS Lambda</li><li>DynamoDB</li><li>API Gateway</li>
+            <li>S3</li><li>GitHub Actions</li><li>CI/CD</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/oajose6073/InventoryApp/tree/dev" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
 
-      <!-- ── Community Support Tracker ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Community Support Tracker</h3>
-          <span class="card__year">Dec 2025</span>
-        </div>
-        <p class="card__badge">Front-End Development</p>
-        <p class="card__desc">
-          A responsive web application for managing community engagement: event signups,
-          donations and volunteer tracking, built with usability and accessibility as the
-          priority.
-        </p>
-        <ul class="card__role">
-          <li><strong>Built:</strong> Event registration form and participant dashboard
-              in HTML, CSS and JavaScript, with form validation, dynamic error handling
-              and ARIA accessibility standards</li>
-          <li><strong>Also:</strong> Local-storage persistence for participant records,
-              plus real-time dashboard metrics and dynamic tables for roles and signups</li>
-          <li><strong>Result:</strong> A+ grade for both the project and the course</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li>
-          <li>ARIA</li><li>Local Storage</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/allnats/Community-Support-Tracker" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
+        <!-- ── Community Support Tracker ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">Community Support Tracker</h3>
+            <span class="card__year">Dec 2025</span>
+          </div>
+          <p class="card__badge">Front-End Development</p>
+          <p class="card__desc">
+            A responsive web application for managing community engagement: event signups,
+            donations and volunteer tracking, built with usability and accessibility as the
+            priority.
+          </p>
+          <ul class="card__role">
+            <li><strong>Built:</strong> Event registration form and participant dashboard
+                in HTML, CSS and JavaScript, with form validation, dynamic error handling
+                and ARIA accessibility standards</li>
+            <li><strong>Also:</strong> Local-storage persistence for participant records,
+                plus real-time dashboard metrics and dynamic tables for roles and signups</li>
+            <li><strong>Result:</strong> A+ grade for both the project and the course</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            <li>ARIA</li><li>Local Storage</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/allnats/Community-Support-Tracker" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
 
-      <!-- ── PiXELL-River Account System ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">PiXELL-River Account System</h3>
-          <span class="card__year">Dec 2025</span>
-        </div>
-        <p class="card__badge">Intermediate Software Development</p>
-        <p class="card__desc">
-          A financial system managing multiple account types, processing transactions and
-          notifying clients of changes, built around object-oriented principles and
-          classic design patterns.
-        </p>
-        <ul class="card__role">
-          <li><strong>Built:</strong> Account class hierarchy using inheritance and
-              polymorphism, the Observer pattern for real-time notifications, and the
-              Strategy pattern for dynamic service charge calculations</li>
-          <li><strong>Also:</strong> UI components for account details and client lookup,
-              plus data utilities to load and update client and account records from CSV
-              and simulate email notifications</li>
-          <li><strong>Result:</strong> A+ grade for both the project and the course</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>Python</li><li>OOP</li><li>Design Patterns</li>
-          <li>Unit Testing</li><li>CSV</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/oajose6073/COMP-2327-Assignment-1" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
+        <!-- ── PiXELL-River Account System ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">PiXELL-River Account System</h3>
+            <span class="card__year">Dec 2025</span>
+          </div>
+          <p class="card__badge">Intermediate Software Development</p>
+          <p class="card__desc">
+            A financial system managing multiple account types, processing transactions and
+            notifying clients of changes, built around object-oriented principles and
+            classic design patterns.
+          </p>
+          <ul class="card__role">
+            <li><strong>Built:</strong> Account class hierarchy using inheritance and
+                polymorphism, the Observer pattern for real-time notifications, and the
+                Strategy pattern for dynamic service charge calculations</li>
+            <li><strong>Also:</strong> UI components for account details and client lookup,
+                plus data utilities to load and update client and account records from CSV
+                and simulate email notifications</li>
+            <li><strong>Result:</strong> A+ grade for both the project and the course</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>Python</li><li>OOP</li><li>Design Patterns</li>
+            <li>Unit Testing</li><li>CSV</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/oajose6073/COMP-2327-Assignment-1" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
 
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ══════════════════ DATA & MACHINE LEARNING ══════════════════ -->
-<section class="section" id="data">
-  <div class="container">
-    <p class="section__num">05</p>
-    <h2 class="section__title reveal">Data &amp; Machine Learning</h2>
-    <p class="section__lead reveal">
-      Data analysis and machine learning coursework from the same program.
-    </p>
+    <div id="data">
+      <h2 class="section__title section__title--sub reveal">Data &amp; Machine Learning</h2>
+      <div class="projects">
 
-    <div class="projects">
+        <!-- ── Fantasy Premier League ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">Predicting Fantasy Premier League Points</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Capstone Project · Data Analysis</p>
+          <p class="card__desc">
+            Can a model predict how many points a Fantasy Premier League player will score in
+            a season, using only information available before the season starts? Built on ten
+            seasons of official FPL data — roughly 7,300 player-seasons from 2016-17 to
+            2025-26 — with each player linked to his previous season by permanent player ID.
+          </p>
+          <ul class="card__role">
+            <li><strong>Data:</strong> Caught a leakage problem in the source data, which
+                stores each player's end-of-season price — a figure that already encodes how
+                he performed. Recalculated each player's starting price instead and verified
+                it against known real prices</li>
+            <li><strong>Built:</strong> Explored the data with visualizations and correlation
+                analysis to find the strongest predictors (last season's points, starting
+                price, ICT index), then trained and compared Linear Regression, KNN, Decision
+                Tree and Random Forest on a season-based train/test split that mimics a real
+                forecast, tuning KNN and Random Forest with GridSearchCV</li>
+            <li><strong>Result:</strong> Linear Regression won — R² 0.32, average error about
+                30 points per player, beating a "same as last season" baseline. Tuning made
+                the flexible models simpler without overtaking it, which is what noisy data
+                tends to reward</li>
+            <li><strong>Limits:</strong> Tested on 2025-26, the season FPL introduced a new
+                scoring rule, the model underpredicted defenders by 14 points on average — a
+                model only knows the rules it was trained on</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li>
+            <li>Matplotlib</li><li>Jupyter</li>
+          </ul>
+        </article>
 
-      <!-- ── Fantasy Premier League ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Predicting Fantasy Premier League Points</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Capstone Project · Data Analysis</p>
-        <p class="card__desc">
-          Can a model predict how many points a Fantasy Premier League player will score in
-          a season, using only information available before the season starts? Built on ten
-          seasons of official FPL data — roughly 7,300 player-seasons from 2016-17 to
-          2025-26 — with each player linked to his previous season by permanent player ID.
-        </p>
-        <ul class="card__role">
-          <li><strong>Data:</strong> Caught a leakage problem in the source data, which
-              stores each player's end-of-season price — a figure that already encodes how
-              he performed. Recalculated each player's starting price instead and verified
-              it against known real prices</li>
-          <li><strong>Built:</strong> Explored the data with visualizations and correlation
-              analysis to find the strongest predictors (last season's points, starting
-              price, ICT index), then trained and compared Linear Regression, KNN, Decision
-              Tree and Random Forest on a season-based train/test split that mimics a real
-              forecast, tuning KNN and Random Forest with GridSearchCV</li>
-          <li><strong>Result:</strong> Linear Regression won — R² 0.32, average error about
-              30 points per player, beating a "same as last season" baseline. Tuning made
-              the flexible models simpler without overtaking it, which is what noisy data
-              tends to reward</li>
-          <li><strong>Limits:</strong> Tested on 2025-26, the season FPL introduced a new
-              scoring rule, the model underpredicted defenders by 14 points on average — a
-              model only knows the rules it was trained on</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li>
-          <li>Matplotlib</li><li>Jupyter</li>
-        </ul>
-      </article>
+        <!-- ── House Price Prediction ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">House Price Prediction</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Kaggle Competition · Data Analysis</p>
+          <p class="card__desc">
+            Predicting sale prices for homes in Ames, Iowa from 79 features describing size,
+            quality, age and location.
+          </p>
+          <ul class="card__role">
+            <li><strong>Built:</strong> Cleaned the data against the dataset's own
+                documentation, treating blanks as "no garage" or "no basement" where that is
+                what they meant rather than as missing values. Encoded the categorical
+                features into 300 model-ready columns and scaled numeric features for the
+                distance-based models</li>
+            <li><strong>Debugged:</strong> Rare categories pushed Linear Regression into
+                predicting one house at negative $933,000; removing near-empty columns
+                fixed it</li>
+            <li><strong>Result:</strong> A tuned Random Forest scored 0.14429 on the Kaggle
+                public leaderboard, about $16,800 average error on validation. The
+                leaderboard score tracked the validation score closely, confirming the model
+                generalized to unseen houses</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>Python</li><li>pandas</li><li>scikit-learn</li>
+            <li>Matplotlib</li><li>Kaggle</li>
+          </ul>
+        </article>
 
-      <!-- ── House Price Prediction ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">House Price Prediction</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Kaggle Competition · Data Analysis</p>
-        <p class="card__desc">
-          Predicting sale prices for homes in Ames, Iowa from 79 features describing size,
-          quality, age and location.
-        </p>
-        <ul class="card__role">
-          <li><strong>Built:</strong> Cleaned the data against the dataset's own
-              documentation, treating blanks as "no garage" or "no basement" where that is
-              what they meant rather than as missing values. Encoded the categorical
-              features into 300 model-ready columns and scaled numeric features for the
-              distance-based models</li>
-          <li><strong>Debugged:</strong> Rare categories pushed Linear Regression into
-              predicting one house at negative $933,000; removing near-empty columns
-              fixed it</li>
-          <li><strong>Result:</strong> A tuned Random Forest scored 0.14429 on the Kaggle
-              public leaderboard, about $16,800 average error on validation. The
-              leaderboard score tracked the validation score closely, confirming the model
-              generalized to unseen houses</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>Python</li><li>pandas</li><li>scikit-learn</li>
-          <li>Matplotlib</li><li>Kaggle</li>
-        </ul>
-      </article>
+        <!-- ── NHL Goals per Game ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">Predicting NHL Goals per Game</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Group Project · Data Analysis</p>
+          <p class="card__desc">
+            Can a player's stats from one season predict his goals per game the next?
+          </p>
+          <ul class="card__role">
+            <li><strong>Built:</strong> Filtered and reshaped over 45,000 rows of NHL player
+                data from 2015 to 2024, removing duplicate game situations and season gaps,
+                then engineered per-game features — shots, expected goals, ice time —
+                alongside previous-season features, avoiding leakage</li>
+            <li><strong>Result:</strong> R² of 0.716 with an average error of 0.052 goals per
+                game, against a "same as last season" baseline at 0.631. Analysed residuals,
+                feature importance and the largest misses</li>
+            <li><strong>Also:</strong> A companion exploratory analysis comparing defencemen
+                Cale Makar and Quinn Hughes across seasons using line charts, grouped bar
+                charts, box plots and an expected-goals comparison of finishing quality,
+                ending in a data-backed recommendation</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Matplotlib</li>
+          </ul>
+        </article>
 
-      <!-- ── NHL Goals per Game ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Predicting NHL Goals per Game</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Group Project · Data Analysis</p>
-        <p class="card__desc">
-          Can a player's stats from one season predict his goals per game the next?
-        </p>
-        <ul class="card__role">
-          <li><strong>Built:</strong> Filtered and reshaped over 45,000 rows of NHL player
-              data from 2015 to 2024, removing duplicate game situations and season gaps,
-              then engineered per-game features — shots, expected goals, ice time —
-              alongside previous-season features, avoiding leakage</li>
-          <li><strong>Result:</strong> R² of 0.716 with an average error of 0.052 goals per
-              game, against a "same as last season" baseline at 0.631. Analysed residuals,
-              feature importance and the largest misses</li>
-          <li><strong>Also:</strong> A companion exploratory analysis comparing defencemen
-              Cale Makar and Quinn Hughes across seasons using line charts, grouped bar
-              charts, box plots and an expected-goals comparison of finishing quality,
-              ending in a data-backed recommendation</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Matplotlib</li>
-        </ul>
-      </article>
-
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ══════════════════ INFRASTRUCTURE & DEVOPS ══════════════════ -->
-<section class="section section--alt" id="devops">
-  <div class="container">
-    <p class="section__num">06</p>
-    <h2 class="section__title reveal">Infrastructure &amp; DevOps</h2>
-    <p class="section__lead reveal">
-      Cloud infrastructure and delivery pipelines built for course scenarios in the
-      same program.
-    </p>
+    <div id="devops">
+      <h2 class="section__title section__title--sub reveal">Infrastructure &amp; DevOps</h2>
+      <div class="projects">
 
-    <div class="projects">
+        <!-- ── DevOps Pipeline & Kubernetes Platform ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">DevOps Pipeline &amp; Kubernetes Platform</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Course Project · DevOps</p>
+          <p class="card__desc">
+            A microservice banking application taken from containers on a single machine to a
+            full GitOps pipeline on Kubernetes, built on a case study of Yarrow-Mullein Bank, a
+            fictional Canadian bank formed through a merger. A push to GitHub is built, tested,
+            published and deployed to the cluster without further intervention.
+          </p>
+          <ul class="card__role">
+            <li><strong>Containers:</strong> A Flask banking API, an Express transactions API
+                and a static front end running together under Docker Compose behind a single
+                NGINX reverse proxy, with a GitHub Actions CI workflow and an idempotent Bash
+                deployment script that clones the repo, checks its dependencies and deploys
+                the stack — safe to re-run without breaking anything</li>
+            <li><strong>Kubernetes:</strong> Fourteen hand-written manifests covering
+                Deployments, StatefulSets with persistent storage for MongoDB, Services,
+                Secrets, a ConfigMap for the NGINX gateway, Horizontal Pod Autoscalers, and
+                readiness and liveness probes</li>
+            <li><strong>GitOps:</strong> A GitHub Actions matrix job builds four images in
+                parallel, pushes them to GHCR tagged by commit SHA, and updates a separate
+                GitOps repository. Argo CD watches that repo and syncs the cluster, with prune
+                and self-heal enabled</li>
+            <li><strong>Result:</strong> Twelve pods across six services with zero-downtime
+                rolling updates. Self-healing proven by deleting a running pod and watching
+                Kubernetes replace it, autoscaling from three to ten backend replicas through
+                metrics-server, and one-click rollback through Argo CD's revision history</li>
+            <li><strong>Also:</strong> A thirteen-page onboarding document covering
+                architecture, API endpoints, database schemas, local setup and the CI/CD flow,
+                plus a client-facing architecture diagram and a DevOps adoption strategy for
+                the case study — current state, practices to adopt, Agile versus Waterfall fit
+                and adoption risks, scored 96%</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>Kubernetes</li><li>Argo CD</li><li>Docker</li><li>Docker Compose</li>
+            <li>GitHub Actions</li><li>GHCR</li><li>NGINX</li><li>MongoDB</li>
+            <li>Flask</li><li>Bash</li>
+          </ul>
+          <div class="card__links">
+            <a href="https://github.com/oajose6073/module_6_part3gitops" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
 
-      <!-- ── DevOps Pipeline & Kubernetes Platform ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">DevOps Pipeline &amp; Kubernetes Platform</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Course Project · DevOps</p>
-        <p class="card__desc">
-          A microservice banking application taken from containers on a single machine to a
-          full GitOps pipeline on Kubernetes, built on a case study of Yarrow-Mullein Bank, a
-          fictional Canadian bank formed through a merger. A push to GitHub is built, tested,
-          published and deployed to the cluster without further intervention.
-        </p>
-        <ul class="card__role">
-          <li><strong>Containers:</strong> A Flask banking API, an Express transactions API
-              and a static front end running together under Docker Compose behind a single
-              NGINX reverse proxy, with a GitHub Actions CI workflow and an idempotent Bash
-              deployment script that clones the repo, checks its dependencies and deploys
-              the stack — safe to re-run without breaking anything</li>
-          <li><strong>Kubernetes:</strong> Fourteen hand-written manifests covering
-              Deployments, StatefulSets with persistent storage for MongoDB, Services,
-              Secrets, a ConfigMap for the NGINX gateway, Horizontal Pod Autoscalers, and
-              readiness and liveness probes</li>
-          <li><strong>GitOps:</strong> A GitHub Actions matrix job builds four images in
-              parallel, pushes them to GHCR tagged by commit SHA, and updates a separate
-              GitOps repository. Argo CD watches that repo and syncs the cluster, with prune
-              and self-heal enabled</li>
-          <li><strong>Result:</strong> Twelve pods across six services with zero-downtime
-              rolling updates. Self-healing proven by deleting a running pod and watching
-              Kubernetes replace it, autoscaling from three to ten backend replicas through
-              metrics-server, and one-click rollback through Argo CD's revision history</li>
-          <li><strong>Also:</strong> A thirteen-page onboarding document covering
-              architecture, API endpoints, database schemas, local setup and the CI/CD flow,
-              plus a client-facing architecture diagram and a DevOps adoption strategy for
-              the case study — current state, practices to adopt, Agile versus Waterfall fit
-              and adoption risks, scored 96%</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>Kubernetes</li><li>Argo CD</li><li>Docker</li><li>Docker Compose</li>
-          <li>GitHub Actions</li><li>GHCR</li><li>NGINX</li><li>MongoDB</li>
-          <li>Flask</li><li>Bash</li>
-        </ul>
-        <div class="card__links">
-          <a href="https://github.com/oajose6073/module_6_part3gitops" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
+        <!-- ── Private Cloud File Sharing on AWS ── -->
+        <article class="card reveal">
+          <div class="card__head">
+            <h3 class="card__title">Private Cloud File Sharing on AWS</h3>
+            <span class="card__year">Fall 2026</span>
+          </div>
+          <p class="card__badge">Group Project · Cloud Infrastructure</p>
+          <p class="card__desc">
+            A self-hosted Nextcloud deployment on AWS for a course scenario — Yarrow-Mullein
+            Bank, a fictional wealth management firm that needs to share sensitive documents
+            with clients and between branches while keeping the data under its own control.
+          </p>
+          <ul class="card__role">
+            <li><strong>Network:</strong> A custom VPC (10.0.0.0/16) with public subnets
+                across two Availability Zones, an internet gateway and an S3 gateway
+                endpoint, leaving out the NAT gateway to hold costs down. Least-privilege
+                security groups reference each other, so only the Nextcloud server can mount
+                the EFS file system over NFS</li>
+            <li><strong>Storage:</strong> Every Docker volume bound to EFS so configuration
+                and data survive losing the server, alongside an S3 bucket with versioning,
+                Block Public Access, an IAM bucket policy and an Intelligent-Tiering
+                lifecycle rule for low-cost file storage</li>
+            <li><strong>Operations:</strong> An Elastic IP with a DuckDNS domain and automatic
+                HTTPS through Let's Encrypt, two-factor authentication enforced, and a
+                CloudWatch alarm that emails administrators through SNS when the server
+                becomes unavailable</li>
+            <li><strong>Result:</strong> An A on the official Nextcloud security scan with
+                every admin-panel warning cleared, and a disaster recovery test that was real
+                rather than theoretical — rebuilt the EC2 instance from scratch and restored
+                the service with its configuration intact from EFS and the Elastic IP.
+                Co-wrote the deployment manual covering setup, security, backup and recovery,
+                client apps and troubleshooting</li>
+            <li><strong>Debugged:</strong> AWS's default Ubuntu AMI had moved to 26.04, which
+                broke the EFS mount and left Docker unable to stop containers — found the
+                official Canonical 22.04 image through the AWS CLI when the console wouldn't
+                offer it. Resized a full 8 GB EBS volume live with growpart and resize2fs,
+                and traced a TLS certificate failure to HSTS and Let's Encrypt rate limits</li>
+          </ul>
+          <ul class="tags tags--sm">
+            <li>AWS</li><li>EC2</li><li>VPC</li><li>EFS</li><li>S3</li>
+            <li>IAM</li><li>CloudWatch</li><li>Docker</li><li>PostgreSQL</li><li>Bash</li>
+          </ul>
+        </article>
 
-      <!-- ── Private Cloud File Sharing on AWS ── -->
-      <article class="card reveal">
-        <div class="card__head">
-          <h3 class="card__title">Private Cloud File Sharing on AWS</h3>
-          <span class="card__year">Fall 2026</span>
-        </div>
-        <p class="card__badge">Group Project · Cloud Infrastructure</p>
-        <p class="card__desc">
-          A self-hosted Nextcloud deployment on AWS for a course scenario — Yarrow-Mullein
-          Bank, a fictional wealth management firm that needs to share sensitive documents
-          with clients and between branches while keeping the data under its own control.
-        </p>
-        <ul class="card__role">
-          <li><strong>Network:</strong> A custom VPC (10.0.0.0/16) with public subnets
-              across two Availability Zones, an internet gateway and an S3 gateway
-              endpoint, leaving out the NAT gateway to hold costs down. Least-privilege
-              security groups reference each other, so only the Nextcloud server can mount
-              the EFS file system over NFS</li>
-          <li><strong>Storage:</strong> Every Docker volume bound to EFS so configuration
-              and data survive losing the server, alongside an S3 bucket with versioning,
-              Block Public Access, an IAM bucket policy and an Intelligent-Tiering
-              lifecycle rule for low-cost file storage</li>
-          <li><strong>Operations:</strong> An Elastic IP with a DuckDNS domain and automatic
-              HTTPS through Let's Encrypt, two-factor authentication enforced, and a
-              CloudWatch alarm that emails administrators through SNS when the server
-              becomes unavailable</li>
-          <li><strong>Result:</strong> An A on the official Nextcloud security scan with
-              every admin-panel warning cleared, and a disaster recovery test that was real
-              rather than theoretical — rebuilt the EC2 instance from scratch and restored
-              the service with its configuration intact from EFS and the Elastic IP.
-              Co-wrote the deployment manual covering setup, security, backup and recovery,
-              client apps and troubleshooting</li>
-          <li><strong>Debugged:</strong> AWS's default Ubuntu AMI had moved to 26.04, which
-              broke the EFS mount and left Docker unable to stop containers — found the
-              official Canonical 22.04 image through the AWS CLI when the console wouldn't
-              offer it. Resized a full 8 GB EBS volume live with growpart and resize2fs,
-              and traced a TLS certificate failure to HSTS and Let's Encrypt rate limits</li>
-        </ul>
-        <ul class="tags tags--sm">
-          <li>AWS</li><li>EC2</li><li>VPC</li><li>EFS</li><li>S3</li>
-          <li>IAM</li><li>CloudWatch</li><li>Docker</li><li>PostgreSQL</li><li>Bash</li>
-        </ul>
-      </article>
-
+      </div>
     </div>
   </div>
 </section>
@@ -814,7 +797,7 @@
 <!-- ══════════════════ EXPERIENCE ══════════════════ -->
 <section class="section" id="experience">
   <div class="container">
-    <p class="section__num">07</p>
+    <p class="section__num">05</p>
     <h2 class="section__title reveal">Experience</h2>
 
     <ol class="timeline">
@@ -891,7 +874,7 @@
 <!-- ══════════════════ CONTACT ══════════════════ -->
 <section class="section section--alt contact" id="contact">
   <div class="container container--narrow">
-    <p class="section__num">08</p>
+    <p class="section__num">06</p>
     <h2 class="section__title reveal">Let's talk</h2>
     <p class="contact__text reveal">
       I'm open to developer roles / co-op placements in Winnipeg or remote. If you
